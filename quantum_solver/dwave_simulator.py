@@ -69,32 +69,20 @@ class DwaveSimulator:
         """
         Simule l'évolution du système D-Wave.
         """
-        # 1. Construction des matrices initiales et finales
         H_init = self.build_Hinit(n)
         H_final = self.build_Hfinal(ising_problem, n)
-        
-        # Récupération du schedule
         A_s = self.annealing_schedule['A']
         B_s = self.annealing_schedule['B']
         
         history_eigenvalues = []
         
-        # 2. Boucle sur chaque fraction de temps s
         for a, b in zip(A_s, B_s):
-            # 3. Calcul de l'Hamiltonien H(s)
             H_s = (a * H_init) + (b * H_final)
-            
-            # 4. Diagonalisation avec numpy (eigh est optimisé pour les matrices symétriques/hermitiennes)
-            # w contient les valeurs propres, v contient les vecteurs propres
+   
             w, v = np.linalg.eigh(H_s)
-            
-            # 5. On récupère les nb_eigenvalues plus petites valeurs propres
-            # eigh renvoie par défaut les valeurs triées par ordre croissant
+
             lowest_eigenvals = w[:nb_eigenvalues]
             history_eigenvalues.append(lowest_eigenvals)
             
-        # Le sujet demande de vérifier que la plus petite valeur propre de la dernière étape
-        # correspond à la solution optimale du problème Ising.
-        # Vous pourrez le vérifier en analysant le dernier élément de v (vecteurs propres).
-            
+ 
         return history_eigenvalues
