@@ -1,5 +1,4 @@
-# Projet d'Optimisation - ESILV
+#QuantumAlgorithm - Lab 1
 
-**Étudiants :**
 * WEJROCH Jules
 * CEBE Raphaël
