@@ -8,6 +8,18 @@ def add_ising_mixer_ham(qc, ising_problem, n):
         qc.rx(2 * beta, i)
     return qc, [beta]
 
+def add_ising_problem_ham(qc, ising_problem, n):
+    gamma = Parameter(f'gamma_{qc.num_parameters}')
+    for pauli_str, coeff in ising_problem.to_list():
+        weight = float(coeff.real)
+        z_indices = [i for i, char in enumerate(reversed(pauli_str)) if char == 'Z']
+        # S'il y a un seul Z, c'est un terme linéaire-->porte RZ
+        if len(z_indices) == 1:
+            qc.rz(2 * weight * gamma, z_indices[0])
+        # S'il y a deux Z, c'est un terme quadratique-->porte RZZ pour l'interaction entre 2 qubits
+        elif len(z_indices) == 2:
+            qc.rzz(2 * weight * gamma, z_indices[0], z_indices[1])
+    return qc, [gamma]
 
 # TEST UNITAIRE
 import unittest
