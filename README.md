@@ -1,2 +1,3 @@
-QuantumAlgorithm - Labs Repository
+QuantumAlgorithm - Labs Repository  
+
 WEJROCH Jules / CEBE Raphaël
