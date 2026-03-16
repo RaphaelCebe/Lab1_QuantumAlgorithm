@@ -34,10 +34,8 @@ class TestQAOAMixers(unittest.TestCase):
         self.assertEqual(qc.num_parameters, 1)
         self.assertEqual(len(qc.data), 3)
         self.assertEqual(qc.data[0].operation.name, 'rx')
-if __name__ == '__main__':
-    unittest.main()
-    
-def test_add_ising_problem_ham(self):
+
+    def test_add_ising_problem_ham(self):
         from qiskit.quantum_info import SparsePauliOp
         n = 3
         qc = QuantumCircuit(n)
@@ -49,3 +47,5 @@ def test_add_ising_problem_ham(self):
         self.assertEqual(qc.num_parameters, 1)
         self.assertEqual(len(qc.data), 2)
         self.assertEqual(qc.data[0].operation.name, 'rzz')
+if __name__ == '__main__':
+    unittest.main()
