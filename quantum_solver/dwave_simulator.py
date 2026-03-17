@@ -79,7 +79,7 @@ class DwaveSimulator:
         for a, b in zip(A_s, B_s):
             H_s = (a * H_init) + (b * H_final)
    
-            w, v = np.linalg.eigh(H_s)
+            w = np.linalg.eigh(H_s)
 
             lowest_eigenvals = w[:nb_eigenvalues]
             history_eigenvalues.append(lowest_eigenvals)

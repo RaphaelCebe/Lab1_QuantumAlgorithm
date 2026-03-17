@@ -49,3 +49,4 @@ class TestQAOAMixers(unittest.TestCase):
         self.assertEqual(qc.data[0].operation.name, 'rzz')
 if __name__ == '__main__':
     unittest.main()
+    
