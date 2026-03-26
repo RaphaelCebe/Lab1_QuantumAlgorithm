@@ -25,28 +25,22 @@ class QAOALocalOptimizer:
         return result.get_counts()
 
     def get_expectation_value(self, angles, qc, problem):
-        """
-        Exécute le circuit et calcule le coût moyen (l'énergie) du problème Ising.
-        """
+    
         counts = self._run_circuit(angles, qc)
         avg_cost = 0.0
-        
+
         for bitstring, count in counts.items():
-       
-            spins = [1 if bit == '0' else -1 for bit in reversed(bitstring)]
-            
+            spins = [-1 if bit == '0' else 1 for bit in reversed(bitstring)]
             cost = 0.0
             for pauli_str, weight in problem.to_list():
                 weight = float(weight.real)
                 term_value = 1.0
-                
+
                 for i, char in enumerate(reversed(pauli_str)):
                     if char == 'Z':
-                        term_value *= spins[i] 
-                        
+                        term_value *= spins[i]
                 cost += weight * term_value
             avg_cost += cost * (count / self.shots)
-            
         return avg_cost
     
     def _build_qaoa_circuit(self, problem, p):
